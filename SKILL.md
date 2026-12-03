@@ -75,6 +75,7 @@ description: 面向零基础用户的「许愿编程」全流程执行规范。�
 - `references/git-playbook.md` — Git 存档与回滚
 - `references/debugging-playbook.md` — 排障与两振出局熔断
 - `references/pingora-proxy/` — AI 自动部署最小 Rust 代理的参考模板（用户不用碰）
+- `tools/skeleton-grid/` — 网格骨架图工具（单文件网页），用户画区块导出坐标清单，AI 写 JSON 让用户导入改图；算不出格子数或反复画错时用，详见 `tools/skeleton-grid/README.md`
 
 ## 完成前逐条自检
 

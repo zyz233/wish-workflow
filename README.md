@@ -41,6 +41,8 @@ README.md                          本文件
 PROMPTS.md                         主规范，阶段 A 到 F、自检清单、禁区都在里面
 framework-adapters/
   rust_cms.md                      rust_cms 适配器，选这个框架时才用
+tools/
+  skeleton-grid/                   网格骨架图工具，双击 index.html 用，画区块导出坐标清单
 references/
   pingora-proxy/                   AI 写 Rust 代理时照着改的最小实现
   visual-effects.md                视觉特效词典，按技术栈分 WGSL、Compute、CSS、Braille

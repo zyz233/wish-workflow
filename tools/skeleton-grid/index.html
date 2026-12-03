@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网格骨架图工具</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --panel: #ffffff;
+    --ink: #1f2328;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --brand: #4f46e5;
+    --brand-soft: #eef2ff;
+    --danger: #dc2626;
+    --cell: 28px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+  }
+  header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; font-weight: 700; }
+  .grp { display: flex; align-items: center; gap: 6px; }
+  .grp label { color: var(--muted); font-size: 12px; }
+  input[type=number], input[type=text], select {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 13px;
+    background: #fff;
+    color: var(--ink);
+  }
+  input[type=number] { width: 62px; }
+  input[type=text] { width: 130px; }
+  button {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  button:hover { background: var(--brand-soft); border-color: var(--brand); }
+  button.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+  button.primary:hover { opacity: .9; }
+  button.ghost { background: transparent; }
+  button.danger:hover { background: #fef2f2; border-color: var(--danger); color: var(--danger); }
+
+  main {
+    display: grid;
+    grid-template-columns: 240px 1fr 250px;
+    gap: 16px;
+    padding: 16px 20px;
+    align-items: start;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .card h2 { font-size: 13px; margin: 0 0 10px; color: var(--muted); font-weight: 600; }
+  .tips { line-height: 1.7; color: var(--muted); font-size: 12px; }
+  .tips b { color: var(--ink); }
+
+  .canvas-wrap { overflow: auto; max-height: 68vh; position: relative; }
+  #grid {
+    position: relative;
+    background-color: #fafafa;
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    cursor: crosshair;
+    margin-top: 18px;
+    margin-left: 22px;
+  }
+  .ruler-x, .ruler-y { position: absolute; color: var(--muted); font-size: 10px; }
+  .ruler-x { top: 2px; text-align: center; }
+  .ruler-y { left: 2px; line-height: var(--cell); text-align: right; }
+
+  .block {
+    position: absolute;
+    border: 2px solid var(--brand);
+    border-radius: 4px;
+    background: rgba(79,70,229,.12);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    cursor: move;
+    overflow: visible;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    padding-top: 2px;
+    user-select: none;
+  }
+  .block.selected { box-shadow: 0 0 0 3px rgba(79,70,229,.3); z-index: 5; }
+  .block .tag {
+    background: rgba(255,255,255,.9);
+    border-radius: 3px;
+    padding: 0 3px;
+    line-height: 1.4;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .block .handle {
+    position: absolute;
+    right: -5px; bottom: -5px;
+    width: 10px; height: 10px;
+    background: var(--brand);
+    border-radius: 2px;
+    cursor: nwse-resize;
+  }
+  .preview {
+    position: absolute;
+    border: 2px dashed var(--brand);
+    background: rgba(79,70,229,.08);
+    pointer-events: none;
+  }
+
+  .prop-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .prop-row label { width: 52px; color: var(--muted); font-size: 12px; flex-shrink: 0; }
+  .swatches { display: flex; gap: 5px; flex-wrap: wrap; }
+  .sw { width: 20px; height: 20px; border-radius: 4px; cursor: pointer; border: 2px solid transparent; }
+  .sw.on { border-color: var(--ink); }
+  .coord { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .empty { color: var(--muted); font-size: 12px; }
+
+  section.output { margin: 0 20px 24px; }
+  section.output .card { padding: 14px; }
+  .out-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .out-head h2 { margin: 0; color: var(--muted); font-size: 13px; }
+  textarea {
+    width: 100%;
+    min-height: 180px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    resize: vertical;
+    color: var(--ink);
+  }
+  .modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,.4);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+  }
+  .modal.show { display: flex; }
+  .modal-inner {
+    background: #fff; border-radius: 12px; padding: 20px; width: min(560px, 92vw);
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+  }
+  .modal h3 { margin: 0 0 12px; font-size: 15px; }
+  .modal textarea { min-height: 240px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 20px;
+    font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 99;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>网格骨架图工具</h1>
+  <div class="grp">
+    <label>列</label><input type="number" id="cols" min="2" max="60" value="21">
+    <label>行</label><input type="number" id="rows" min="2" max="60" value="21">
+    <button id="btnResize">应用</button>
+  </div>
+  <button id="btnImport">导入骨架</button>
+  <button id="btnExportJson">导出 JSON</button>
+  <button id="btnCopy" class="primary">复制坐标清单</button>
+  <button id="btnClear" class="ghost danger">清空</button>
+  <span class="coord" id="saveHint">自动保存在本机</span>
+</header>
+
+<main>
+  <div class="card">
+    <h2>怎么用</h2>
+    <div class="tips">
+      <b>1.</b> 在网格上<b>按住拖动</b>画出一个区块。<br>
+      <b>2.</b> 点区块选中，在右侧改<b>名字和颜色</b>。<br>
+      <b>3.</b> 拖区块可<b>移动</b>，拖右下角小方块可<b>改大小</b>。<br>
+      <b>4.</b> 选中后按 <b>Delete</b> 删除。<br>
+      <b>5.</b> 点右上角<b>复制坐标清单</b>，把文字发给 AI。<br>
+      <br>
+      <b>给 AI 用</b>：AI 先导出 JSON，你点「导入骨架」粘进去，就能看到它理解的图，直接在图上改。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>画布（坐标从 1 开始，左→右为列，上→下为行）</h2>
+    <div class="canvas-wrap">
+      <div class="rulers-x" style="position:absolute;top:0;left:22px;height:16px"></div>
+      <div class="rulers-y" style="position:absolute;top:18px;left:0;width:20px"></div>
+      <div id="grid"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>选中区块</h2>
+    <div id="props">
+      <div class="empty">还没选中区块。在网格上拖一个出来。</div>
+    </div>
+  </div>
+</main>
+
+<section class="output">
+  <div class="card">
+    <div class="out-head">
+      <h2>坐标清单（AI 读这个，不读图）</h2>
+      <button id="btnRefresh">刷新清单</button>
+    </div>
+    <textarea id="report" readonly spellcheck="false"></textarea>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <h3 id="modalTitle">导入骨架 JSON</h3>
+    <textarea id="modalText" spellcheck="false" placeholder="把 AI 给的 JSON 粘到这里"></textarea>
+    <div class="modal-actions">
+      <button id="modalCancel">取消</button>
+      <button id="modalOk" class="primary">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const KEY = 'skeleton-grid-v1';
+  const PALETTE = ['#4f46e5','#eab308','#2563eb','#dc2626','#16a34a','#f97316','#0891b2','#9333ea'];
+  let state = { grid: { cols: 21, rows: 21 }, blocks: [] };
+  let selected = null;
+  let drag = null;
+
+  const $ = id => document.getElementById(id);
+  const gridEl = $('grid');
+  const CELL = () => parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cell')) || 28;
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const s = JSON.parse(raw);
+        if (s && s.grid && Array.isArray(s.blocks)) state = s;
+      }
+    } catch (e) {}
+    $('cols').value = state.grid.cols;
+    $('rows').value = state.grid.rows;
+  }
+  function save() {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    $('saveHint').textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'});
+  }
+
+  function renderRulers() {
+    const c = CELL();
+    let top = '', left = '';
+    for (let i = 1; i <= state.grid.cols; i++) {
+      top += `<div class="ruler-x" style="left:${(i-1)*c}px;width:${c}px">${i}</div>`;
+    }
+    for (let i = 1; i <= state.grid.rows; i++) {
+      left += `<div class="ruler-y" style="top:${(i-1)*c}px;height:${c}px">${i}</div>`;
+    }
+    const rTop = gridEl.parentElement.querySelector('.rulers-x');
+    const rLeft = gridEl.parentElement.querySelector('.rulers-y');
+    rTop.style.width = state.grid.cols * c + 'px';
+    rTop.innerHTML = top;
+    rLeft.style.height = state.grid.rows * c + 'px';
+    rLeft.innerHTML = left;
+  }
+
+  function render() {
+    const c = CELL();
+    gridEl.style.width = state.grid.cols * c + 'px';
+    gridEl.style.height = state.grid.rows * c + 'px';
+    gridEl.innerHTML = '';
+    state.blocks.forEach(b => {
+      const el = document.createElement('div');
+      el.className = 'block' + (b.id === selected ? ' selected' : '');
+      el.style.left = (b.x - 1) * c + 'px';
+      el.style.top = (b.y - 1) * c + 'px';
+      el.style.width = b.w * c + 'px';
+      el.style.height = b.h * c + 'px';
+      el.style.background = hexA(b.color, .16);
+      el.style.borderColor = b.color;
+      el.dataset.id = b.id;
+      const tag = document.createElement('div');
+      tag.className = 'tag';
+      tag.textContent = `${b.name} ${b.w}×${b.h}`;
+      el.appendChild(tag);
+      const handle = document.createElement('div');
+      handle.className = 'handle';
+      handle.style.background = b.color;
+      el.appendChild(handle);
+      gridEl.appendChild(el);
+    });
+    renderRulers();
+    renderProps();
+    renderReport();
+    save();
+  }
+
+  function hexA(hex, a) {
+    const h = hex.replace('#','');
+    const n = parseInt(h.length === 3 ? h.split('').map(x=>x+x).join('') : h, 16);
+    return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+  }
+
+  function renderProps() {
+    const box = $('props');
+    const b = state.blocks.find(x => x.id === selected);
+    if (!b) {
+      box.innerHTML = '<div class="empty">还没选中区块。在网格上拖一个出来。</div>';
+      return;
+    }
+    box.innerHTML = `
+      <div class="prop-row"><label>名字</label><input type="text" id="pName" value="${esc(b.name)}"></div>
+      <div class="prop-row"><label>颜色</label><div class="swatches">${PALETTE.map(c=>`<div class="sw ${c===b.color?'on':''}" style="background:${c}" data-color="${c}"></div>`).join('')}</div></div>
+      <div class="prop-row"><label>位置</label><span class="coord">列 ${b.x} → ${b.x+b.w-1}　行 ${b.y} → ${b.y+b.h-1}</span></div>
+      <div class="prop-row"><label>尺寸</label><span class="coord">${b.w} 列 × ${b.h} 行</span></div>
+      <div class="prop-row"><label></label><button id="pDel" class="ghost danger">删除这个区块</button></div>
+    `;
+    $('pName').addEventListener('input', e => { b.name = e.target.value || '未命名'; render(); });
+    box.querySelectorAll('.sw').forEach(sw => sw.addEventListener('click', () => {
+      b.color = sw.dataset.color; render();
+    }));
+    $('pDel').addEventListener('click', () => {
+      state.blocks = state.blocks.filter(x => x.id !== b.id);
+      selected = null; render();
+    });
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+  function reportText() {
+    const lines = [];
+    lines.push(`骨架网格：${state.grid.cols} 列 × ${state.grid.rows} 行`);
+    lines.push('坐标规则：列从左到右 1→' + state.grid.cols + '，行从上到下 1→' + state.grid.rows + '。');
+    lines.push('');
+    lines.push('【区块清单】');
+    if (!state.blocks.length) {
+      lines.push('（还没有区块）');
+    } else {
+      state.blocks.slice().sort((a,b)=> a.y-b.y || a.x-b.x).forEach((b, i) => {
+        lines.push(`${i+1}. ${b.name}：${b.w}×${b.h} 格，左上角(${b.x},${b.y})，右下角(${b.x+b.w-1},${b.y+b.h-1})`);
+      });
+    }
+    lines.push('');
+    lines.push('请按以上骨架实现。坐标和尺寸以本清单为准，不要凭图猜。');
+    return lines.join('\n');
+  }
+
+  function renderReport() { $('report').value = reportText(); }
+
+  function cellFromEvent(e) {
+    const r = gridEl.getBoundingClientRect();
+    const c = CELL();
+    const x = Math.floor((e.clientX - r.left) / c) + 1;
+    const y = Math.floor((e.clientY - r.top) / c) + 1;
+    return {
+      x: Math.max(1, Math.min(state.grid.cols, x)),
+      y: Math.max(1, Math.min(state.grid.rows, y))
+    };
+  }
+
+  gridEl.addEventListener('mousedown', e => {
+    const handle = e.target.closest('.handle');
+    const blockEl = e.target.closest('.block');
+    const p = cellFromEvent(e);
+    if (handle && blockEl) {
+      const b = state.blocks.find(x => x.id == blockEl.dataset.id);
+      drag = { type:'resize', id:b.id, start:p, orig:{w:b.w,h:b.h} };
+      e.preventDefault();
+      return;
+    }
+    if (blockEl) {
+      const b = state.blocks.find(x => x.id == blockEl.dataset.id);
+      selected = b.id;
+      drag = { type:'move', id:b.id, start:p, orig:{x:b.x,y:b.y} };
+      render();
+      e.preventDefault();
+      return;
+    }
+    drag = { type:'create', start:p, cur:p };
+    selected = null;
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', e => {
+    if (!drag) return;
+    const p = cellFromEvent(e);
+    if (drag.type === 'create') {
+      drag.cur = p;
+      const c = CELL();
+      const x1 = Math.min(drag.start.x, p.x), y1 = Math.min(drag.start.y, p.y);
+      const x2 = Math.max(drag.start.x, p.x), y2 = Math.max(drag.start.y, p.y);
+      let pv = gridEl.querySelector('.preview');
+      if (!pv) { pv = document.createElement('div'); pv.className='preview'; gridEl.appendChild(pv); }
+      pv.style.left = (x1-1)*c+'px'; pv.style.top = (y1-1)*c+'px';
+      pv.style.width = (x2-x1+1)*c+'px'; pv.style.height = (y2-y1+1)*c+'px';
+    } else if (drag.type === 'move') {
+      const b = state.blocks.find(x => x.id === drag.id);
+      let nx = drag.orig.x + (p.x - drag.start.x);
+      let ny = drag.orig.y + (p.y - drag.start.y);
+      b.x = Math.max(1, Math.min(state.grid.cols - b.w + 1, nx));
+      b.y = Math.max(1, Math.min(state.grid.rows - b.h + 1, ny));
+      render();
+    } else if (drag.type === 'resize') {
+      const b = state.blocks.find(x => x.id === drag.id);
+      b.w = Math.max(1, Math.min(state.grid.cols - b.x + 1, drag.orig.w + (p.x - drag.start.x)));
+      b.h = Math.max(1, Math.min(state.grid.rows - b.y + 1, drag.orig.h + (p.y - drag.start.y)));
+      render();
+    }
+  });
+
+  document.addEventListener('mouseup', e => {
+    if (!drag) return;
+    if (drag.type === 'create') {
+      const p = drag.cur || cellFromEvent(e);
+      const x1 = Math.min(drag.start.x, p.x), y1 = Math.min(drag.start.y, p.y);
+      const x2 = Math.max(drag.start.x, p.x), y2 = Math.max(drag.start.y, p.y);
+      if (x2 > x1 || y2 > y1) {
+        const b = {
+          id: Date.now() + Math.floor(Math.random()*1000),
+          name: '区块' + (state.blocks.length + 1),
+          x: x1, y: y1, w: x2-x1+1, h: y2-y1+1,
+          color: PALETTE[state.blocks.length % PALETTE.length]
+        };
+        state.blocks.push(b);
+        selected = b.id;
+      }
+      const pv = gridEl.querySelector('.preview'); if (pv) pv.remove();
+    }
+    drag = null;
+    render();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Delete' && selected && document.activeElement.tagName !== 'INPUT') {
+      state.blocks = state.blocks.filter(x => x.id !== selected);
+      selected = null; render();
+    }
+  });
+
+  $('btnResize').addEventListener('click', () => {
+    const c = Math.max(2, Math.min(60, parseInt($('cols').value) || 21));
+    const r = Math.max(2, Math.min(60, parseInt($('rows').value) || 21));
+    state.grid = { cols:c, rows:r };
+    state.blocks = state.blocks.filter(b => b.x+b.w-1 <= c && b.y+b.h-1 <= r);
+    render(); toast('网格已更新');
+  });
+
+  $('btnClear').addEventListener('click', () => {
+    if (!confirm('清空所有区块？此操作不可撤销。')) return;
+    state.blocks = []; selected = null; render(); toast('已清空');
+  });
+
+  $('btnRefresh').addEventListener('click', () => { renderReport(); toast('清单已刷新'); });
+
+  $('btnCopy').addEventListener('click', async () => {
+    renderReport();
+    const text = $('report').value;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('坐标清单已复制，发给 AI 即可');
+    } catch (e) {
+      $('report').select(); document.execCommand('copy'); toast('已复制');
+    }
+  });
+
+  let modalMode = 'import';
+  function openModal(mode) {
+    modalMode = mode;
+    $('modalTitle').textContent = mode === 'import' ? '导入骨架 JSON' : '导出的 JSON（复制给 AI 或存档）';
+    $('modalText').value = mode === 'import' ? '' : JSON.stringify(state, null, 2);
+    $('modalText').readOnly = mode === 'export';
+    $('modal').classList.add('show');
+  }
+  $('btnImport').addEventListener('click', () => openModal('import'));
+  $('btnExportJson').addEventListener('click', () => openModal('export'));
+  $('modalCancel').addEventListener('click', () => $('modal').classList.remove('show'));
+  $('modalOk').addEventListener('click', () => {
+    if (modalMode === 'export') { $('modal').classList.remove('show'); return; }
+    try {
+      const s = JSON.parse($('modalText').value);
+      if (!s.grid || !Array.isArray(s.blocks)) throw new Error('格式不对');
+      state = s;
+      $('cols').value = state.grid.cols; $('rows').value = state.grid.rows;
+      selected = null;
+      $('modal').classList.remove('show');
+      render();
+      toast('骨架已导入，图上有 ' + state.blocks.length + ' 个区块');
+    } catch (e) {
+      alert('导入失败：JSON 格式不对。需要包含 grid 和 blocks 两个字段。');
+    }
+  });
+
+  let toastTimer;
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
