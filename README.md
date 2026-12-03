@@ -2,7 +2,7 @@
 
 给**完全不懂技术**的用户使用：你用大白话「许愿」，AI 按本手册先规划、等你确认，再开发、验收、打正式包、按需上线。AI 全程白话沟通，不拿术语轰炸你。
 
-本目录既是项目文档，也是可直接给 CodeBuddy 使用的 `wish-workflow` 技能（`SKILL.md` 为入口）。
+`SKILL.md` 是给 AI 读的入口，AI 读到本仓库后按里面指引执行。
 
 ## 新对话怎么问（复制这一段即可）
 
@@ -11,47 +11,6 @@
 ```
 
 就是这么一句。AI 读到本仓库后会自动：先问终端形态（网页/PC/手机）和是否需要后台 → 出规划方案 → **等你明确说"开始"才开发** → 本地验收 → 告知开发版、确认后打正式包 → 问你要不要上线（不需要就结束）。
-
-## 作为 CodeBuddy 技能安装
-
-### 方式 1：让 AI 帮你装（最省事，推荐）
-
-把下面这段发给新对话的 AI，它会自动 clone、重启并确认技能列表：
-
-```text
-请帮我安装 wish-workflow 技能：
-git clone https://github.com/zyz233/wish-workflow.git ~/.codebuddy/skills/wish-workflow
-装好后重启，确认技能出现在列表里。
-```
-
-你不用敲任何命令，把这段复制过去就行。
-
-### 方式 2：自己 git clone
-
-用户级安装（所有项目可用）：
-
-```bash
-git clone https://github.com/zyz233/wish-workflow.git ~/.codebuddy/skills/wish-workflow
-```
-
-项目级安装（只对当前仓库生效）：
-
-```bash
-mkdir -p <你的项目>/.codebuddy/skills
-git clone https://github.com/zyz233/wish-workflow.git <你的项目>/.codebuddy/skills/wish-workflow
-```
-
-装完重启 CodeBuddy。
-
-### 方式 3：下载 zip 导入
-
-下载 `wish-workflow.zip` → CodeBuddy Skills 面板 → **导入技能** → 选 zip → 重启。
-
-## 怎么触发技能
-
-- **自动触发**：直接用大白话提需求，如「我想做个网站 / App / 小工具」「帮我从想法做到上线」。
-- **手动选用**：输入框打 `/` 选 `wish-workflow`，或点 Skills 菜单搜索。
-- **显式指定**：说「按 wish-workflow 规范做」。
 
 ## 它和普通「提示词模板」有什么不同
 
