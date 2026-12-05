@@ -48,7 +48,7 @@ description: 面向零基础用户的「许愿编程」全流程执行规范。�
 
 - 用户**指定语言/框架** → 按用户要求；未指定 → 服务端/网站优先 Rust 生态，桌面/移动优先 Tauri 2。
 - 复杂项目可**先问**用户是否允许用 Rust 快速做可点原型，确认功能后再问是否移植回指定语言；用户拒绝就不再提。
-- 游戏：浏览器 2D 用原生 Canvas + JS/TS；3D 用 Three.js；引擎级用 Bevy。不要把 CMS 硬改成游戏渲染循环。**做游戏先读 `references/game-development.md` 走专项流程（玩家语言访谈→手感白盒→玩法闭环→美术果汁），技术栈仍按 A.1.5 选型、用户指定优先。**
+- 游戏：**用户没指定就默认 Three.js**（浏览器用 Vite + TS + Three.js + 物理引擎 + 轻量 ECS；桌面/移动用 Tauri 壳 + Three.js 渲染），只有用户明确指定其他方案才换；不要把 CMS 硬改成游戏渲染循环。**做游戏先读 `references/game-development.md` 走专项流程（玩家语言访谈→手感白盒→玩法闭环→美术果汁），默认栈再读 `references/game-threejs-playbook.md` 拿具体 API 落点。**
 - 数据库默认 **libSQL 嵌入式文件模式**（兼容 SQLite，依赖极小），性能优化 AI 静默配好。
 - 是否导入框架只看「是否需要后台接口」，别凭个人喜好。
 
@@ -79,7 +79,7 @@ description: 面向零基础用户的「许愿编程」全流程执行规范。�
 - `references/performance.md` — 全栈性能规范
 - `references/design-system.md` / `visual-effects.md` / `responsive-a11y.md` — 界面与特效
 - `references/game-development.md` — 游戏专项手册（做游戏时读）：玩家语言渐进访谈、手感白盒、玩法闭环、程序化资产与打击感，嵌在 A~F 内
-- `references/game-threejs-playbook.md` — Three.js 推荐档落地手册（选该栈才读）：视觉问题→具体 API 修复、帧循环陷阱、文件所有权落地、测试落地
+- `references/game-threejs-playbook.md` — Three.js 默认栈落地手册（做游戏默认读，用户指定其他栈则跳过）：视觉问题→具体 API 修复、帧循环陷阱、文件所有权落地、测试落地
 - `references/testing.md` — 测试与验收
 - `references/seo.md` — 网站收录与分享
 - `references/i18n.md` — 多语言适配
