@@ -60,7 +60,7 @@ references/
   deployment.md                    上线部署手册 D~F，用户明确说要上线才读
   game-development.md              游戏简版专项流程，做游戏才读
   game-threejs-playbook.md         默认 Three.js 的落地细节，做游戏且用默认栈才读
-  pingora-proxy/                   AI 写 Rust 代理时照着改的最小实现
+  pingora-proxy.md                AI 写最小 Rust 代理的写法参考（不再附完整工程）
   visual-effects.md                视觉特效词典，按技术栈分 WGSL、Compute、CSS、Braille
   design-system.md                 配色、字体、间距、明暗主题
   responsive-a11y.md               多端适配、触控热区、对比度、键盘可达，13 项自查
