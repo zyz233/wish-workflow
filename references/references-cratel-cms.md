@@ -365,7 +365,7 @@ cargo test && cargo build --release        # 前端有改动先 cd admin && npm 
 1. 建运行目录（程序 + 数据 + 备份分开；本地任意目录，远程服务器可用 `/opt/cratel/{uploads,backups}`），把产物与配置放好（**远程才上传**）。
 2. 设环境变量：`CMS_JWT_SECRET`、`CMS_ADMIN_PASSWORD`、`CMS_DB`、`CMS_SITE_URL`、`CMS_DB_READ_CONNS=2`。密钥走环境变量，不写进配置文件。
 3. **必须配开机自启**：Linux 用 `systemd enable`、macOS 用 launchd、Windows 用任务计划程序/启动项，确保机器重启后网站自动运行；**只有 nohup 不算配好**。本地部署要提醒用户"关机或休眠网站就打不开"。
-4. 反代：**默认由 AI 自动写一个最小 Pingora 代理并部署**（用户机器通常没有现成封装）。AI 写几十行 Rust 做"入口端口→上游固定转发"（参考 `wish-workflow` 仓库内 `references/pingora-proxy.md`：最小 `make_service!` 骨架 + 依赖说明），`cargo build --release` 出单二进制、配后台服务；**用户不用写任何代码**。配合 Cloudflare 隧道 = 免备案 + 自带 HTTPS + 高性能。**用户明确要求 nginx/Caddy 时以用户要求为先**（详见框架仓库 `docs/19`）。
+4. 反代：**默认由 AI 自动写一个最小 Pingora 代理并部署**（用户机器通常没有现成封装）。AI 写几十行 Rust 做"入口端口→上游固定转发"（参考 `wish-workflow` 仓库内 `references/pingora-proxy.md`：最小 `make_service!` 骨架 + 依赖说明），`cargo build --release` 出单二进制、配后台服务；**用户不用写任何代码**。配合 Cloudflare 隧道 = 免备案 + 自带 HTTPS + 高性能。**用户明确要求 nginx/Caddy 时以用户要求为先**（详见框架仓库 `docs/16-Pingora代理.md`）。
 5. 三层验证：直连端口 → 代理端口 → 公网域名。
 
-> 运行期**不需要 Node.js / nginx**，前端已编译进二进制。详见框架仓库 `docs/19`。若升级到云服务器：买之前提醒**香港/海外节点通常免备案、大陆节点要备案 10-20 天**，AI 不主动要求买。
+> 运行期**不需要 Node.js / nginx**，前端已编译进二进制。详见框架仓库 `docs/14-发布与外网部署流程.md`。若升级到云服务器：买之前提醒**香港/海外节点通常免备案、大陆节点要备案 10-20 天**，AI 不主动要求买。
