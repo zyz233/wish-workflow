@@ -76,7 +76,7 @@ description: 面向零基础用户的「许愿编程」全流程执行规范。�
 - `references/testing.md` / `seo.md` / `i18n.md` / `dataviz.md` — 测试、收录、多语言、图表
 - `references/git-playbook.md` / `debugging-playbook.md` — 存档回滚、排障
 - `references/pingora-proxy.md` — 最小 Rust 代理写法与坑
-- `references/rust_cms.md` — 仅用 rust_cms 时读
+- `references/adapter-rust_cms.md` — 仅用 rust_cms 时读
 - `tools/skeleton-grid/` — 网格骨架图工具，详见其 README
 
 ## 完成前自检
