@@ -29,7 +29,7 @@
 |---|---|
 | 默认你会编程、技术栈也定好了 | 先问你在哪用、要不要联网存数据，再定技术栈 |
 | ❌ 写到规格或代码就停（常见毛病） | 从规划一直管到上线、安全自查、运维交接 |
-| 绑死一个框架 | 单机项目不碰框架，需要后台时才按 `framework-adapters/` 接 |
+| 绑死一个框架 | 单机项目不碰框架，需要后台时才按 `references/rust_cms.md` 接 |
 | 问完细节直接开写 | 细节问完还要单独问一次，你说开始才算数 |
 | 一次把所有手册都塞给 AI | 按需读取：不做游戏不读游戏，不上线不读部署 |
 
@@ -51,9 +51,7 @@
 ```
 SKILL.md                           AI 入口，写清了门禁、生命周期和手册索引
 README.md                          本文件
-PROMPTS.md                         核心规范：阶段 A 到 C、自检清单、禁区
-framework-adapters/
-  rust_cms.md                      rust_cms 适配器，选这个框架时才用
+PROMPTS.md                         A 规划与门禁、自检清单、禁区
 tools/
   skeleton-grid/                   网格骨架图工具，双击 index.html 用，画区块导出坐标清单
 references/
@@ -62,6 +60,7 @@ references/
   stage-c-delivery.md              C 验收交付，开发完成后读
   sandbox-env.md                   沙箱/云端环境限制与替代方案，探测到受限才读
   screenshots.md                   截图工具与 Obscura 用法，需要时读
+  rust_cms.md                      rust_cms 框架适配器，选这个框架时才用
   game-development.md              游戏简版专项流程，做游戏才读
   game-threejs-playbook.md         默认 Three.js 的落地细节，做游戏且用默认栈才读
   pingora-proxy.md                AI 写最小 Rust 代理的写法参考（不再附完整工程）

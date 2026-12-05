@@ -54,7 +54,7 @@
 
 按项目类型做 release 构建，不要用 debug 版当交付物：
 
-- **网站类**：按所用框架的 release 构建方式打包（若用 `rust_cms` 适配器，见 `framework-adapters/rust_cms.md` 的打包清单）。
+- **网站类**：按所用框架的 release 构建方式打包（若用 `rust_cms` 适配器，见 `references/rust_cms.md` 的打包清单）。
 - **桌面/移动客户端（Tauri）**：`cargo build --release`（或对应平台 release 构建），产出安装包。
 - **单机无接口 / 用户指定语言**：按该语言的 release 构建方式打包。
 - 打完包后**用正式包再跑一遍核心验证**（不只是 debug 版验证过），确认正式版能启动、核心功能可用；把正式包位置告诉用户。
