@@ -29,7 +29,7 @@
 |---|---|
 | 默认你会编程、技术栈也定好了 | 先问你在哪用、要不要联网存数据，再定技术栈 |
 | ❌ 写到规格或代码就停（常见毛病） | 从规划一直管到上线、安全自查、运维交接 |
-| 绑死一个框架 | 单机项目不碰框架，需要后台时才按 `references/adapter-rust_cms.md` 接 |
+| 绑死一个框架 | 单机项目不碰框架，需要后台时才按 `references/references_rust_cms.md` 接 |
 | 问完细节直接开写 | 细节问完还要单独问一次，你说开始才算数 |
 | 一次把所有手册都塞给 AI | 按需读取：不做游戏不读游戏，不上线不读部署 |
 
@@ -60,7 +60,7 @@ references/
   stage-c-delivery.md              C 验收交付，开发完成后读
   sandbox-env.md                   沙箱/云端环境限制与替代方案，探测到受限才读
   screenshots.md                   截图工具与 Obscura 用法，需要时读
-  adapter-rust_cms.md              rust_cms 框架适配器，选这个框架时才用
+  references_rust_cms.md           rust_cms 框架适配器，选这个框架时才用
   game-development.md              游戏简版专项流程，做游戏才读
   game-threejs-playbook.md         默认 Three.js 的落地细节，做游戏且用默认栈才读
   pingora-proxy.md                AI 写最小 Rust 代理的写法参考（不再附完整工程）
