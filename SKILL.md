@@ -79,6 +79,7 @@ description: 面向零基础用户的「许愿编程」全流程执行规范。�
 - `references/performance.md` — 全栈性能规范
 - `references/design-system.md` / `visual-effects.md` / `responsive-a11y.md` — 界面与特效
 - `references/game-development.md` — 游戏专项手册（做游戏时读）：玩家语言渐进访谈、手感白盒、玩法闭环、程序化资产与打击感，嵌在 A~F 内
+- `references/game-threejs-playbook.md` — Three.js 推荐档落地手册（选该栈才读）：视觉问题→具体 API 修复、帧循环陷阱、文件所有权落地、测试落地
 - `references/testing.md` — 测试与验收
 - `references/seo.md` — 网站收录与分享
 - `references/i18n.md` — 多语言适配

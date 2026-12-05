@@ -45,6 +45,7 @@
 | 阶段 B 写接口 / 涉及账号、文件、密钥 | `security-coding.md` + `api-design.md` | 第五节实现要点 |
 | 用户说“美化 / 高级感 / 酷炫 / 做游戏大屏” | `design-system.md` + `visual-effects.md` | 风格路由 + 特效词典 |
 | **做游戏（网页/桌面/手机，2D/3D）** | `game-development.md` | 游戏专项流程：概念访谈→手感白盒→玩法闭环→美术果汁（阶段 A 出方案前读） |
+| 游戏选了 Three.js 推荐档 | `game-threejs-playbook.md` | 视觉问题→具体 API 修复、帧循环陷阱、文件所有权落地、测试落地（写 3D 代码前读） |
 | 报表 / 看板 / 统计 / 数据大屏 | `dataviz.md` | 图表选型表 + 第六节 12 项自查 |
 | 核心功能完成 / 修完 Bug / 打正式包前 | `testing.md` | 分层策略 + 第六节 11 项自查 |
 | 阶段 C 验收，有界面 | `responsive-a11y.md` | 第六节 13 项自查 |
