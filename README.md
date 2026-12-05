@@ -58,6 +58,8 @@ tools/
   skeleton-grid/                   网格骨架图工具，双击 index.html 用，画区块导出坐标清单
 references/
   deployment.md                    上线部署手册 D~F，用户明确说要上线才读
+  stage-b-dev.md                   B 开发 SOP，拿到开工授权后读
+  stage-c-delivery.md              C 验收交付，开发完成后读
   sandbox-env.md                   沙箱/云端环境限制与替代方案，探测到受限才读
   screenshots.md                   截图工具与 Obscura 用法，需要时读
   game-development.md              游戏简版专项流程，做游戏才读
