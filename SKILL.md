@@ -62,6 +62,7 @@ description: 面向零基础用户的「许愿编程」全流程执行规范。�
 
 - `PROMPTS.md` — **A 规划与门禁**：许愿、选型、两道确认、自检、禁区（必读）
 - `references/stage-b-dev.md` — B 开发 SOP（拿到开工授权后读）
+- `references/code-architecture.md` — 代码结构红线：250 行拆文件、按功能切片、函数设计、AI 改代码四条规矩（阶段 B 写第一行代码前读）
 - `references/stage-c-delivery.md` — C 验收交付（开发完成后读）
 - `references/deployment.md` — 上线 D~F（用户明确要上线才读）
 - `references/sandbox-env.md` — 沙箱/云端限制与替代方案（探测到受限才读）
@@ -81,4 +82,4 @@ description: 面向零基础用户的「许愿编程」全流程执行规范。�
 
 ## 完成前自检
 
-按 `PROMPTS.md` 第七节（A 规划）逐条打勾，第八节禁区逐条确认；B 段自检在 `stage-b-dev.md` 末尾，C 段在 `stage-c-delivery.md` 末尾，游戏加 `game-development.md` 清单，上线加 `deployment.md` 清单。未完成门禁、跳过验收、擅自部署、替用户做花钱决定，均属任务失败。
+按 `PROMPTS.md` 第七节（A 规划）逐条打勾，第八节禁区逐条确认；B 段自检在 `stage-b-dev.md` 末尾（含 `code-architecture.md` 第八节 9 项结构自查），C 段在 `stage-c-delivery.md` 末尾，游戏加 `game-development.md` 清单，上线加 `deployment.md` 清单。未完成门禁、跳过验收、擅自部署、替用户做花钱决定，均属任务失败。
