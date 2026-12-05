@@ -17,4 +17,4 @@
 2. **固定转发**：上游写死为 `127.0.0.1:端口`，按入口端口一一对应，**不做按请求 URL 动态选目标**的转发，避免被当成开放代理 / SSRF 跳板。
 3. **HTTPS 交给外层**：走 Cloudflare 隧道时由 Cloudflare 终止 TLS，代理不碰证书私钥；`CERT`/`KEY` 只在用户明确要代理直连 TLS（方案 C）时才启用。
 4. **真实 IP 透传**：`cf-connecting-ip` 优先，再取 `x-forwarded-for`，让应用层能做限流/黑名单（见 `src/main.rs` 的 `upstream_request_filter`）。
-5. **鉴权不在此层**：代理只转发，登录鉴权、防注入、防越权由应用代码按 `references/security-coding.md` 实现；上线前按 `PROMPTS.md` D.4 做安全自查。
+5. **鉴权不在此层**：代理只转发，登录鉴权、防注入、防越权由应用代码按 `references/security-coding.md` 实现；上线前按 `references/deployment.md` D.4 做安全自查。
