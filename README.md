@@ -58,6 +58,8 @@ tools/
   skeleton-grid/                   网格骨架图工具，双击 index.html 用，画区块导出坐标清单
 references/
   deployment.md                    上线部署手册 D~F，用户明确说要上线才读
+  sandbox-env.md                   沙箱/云端环境限制与替代方案，探测到受限才读
+  screenshots.md                   截图工具与 Obscura 用法，需要时读
   game-development.md              游戏简版专项流程，做游戏才读
   game-threejs-playbook.md         默认 Three.js 的落地细节，做游戏且用默认栈才读
   pingora-proxy.md                AI 写最小 Rust 代理的写法参考（不再附完整工程）
