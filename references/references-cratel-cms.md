@@ -1,6 +1,6 @@
-# rust_cms 框架适配器
+# Cratel CMS 框架适配器
 
-> **本文件是 `wish-workflow` 的可选框架适配层。** 只有当 A.1.5 选型决策需要 `rust_cms`（网站渲染 / 带后台接口的通用数据服务）时才读取；**单机无接口项目全程不碰它**。
+> **本文件是 `wish-workflow` 的可选框架适配层。** 只有当 A.1.5 选型决策需要 `Cratel CMS`（网站渲染 / 带后台接口的通用数据服务）时才读取；**单机无接口项目全程不碰它**。
 
 ## 何时 / 如何导入
 
@@ -70,9 +70,11 @@
 
 用 API 创建/更新页面（Admin 后台也可手动）：
 
+# 管理员凭据用启动时设置的 CMS_ADMIN_EMAIL / CMS_ADMIN_PASSWORD，不要用默认 admin/admin
 ```bash
 TOKEN=$(curl -s -X POST http://127.0.0.1:6502/api/auth/login \
-  -H 'Content-Type: application/json' -d '{"email":"admin","password":"admin"}' \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"<admin-email>","password":"<admin-password>"}' \
   | python3 -c 'import sys,json;print(json.load(sys.stdin)["token"])')
 
 curl -X POST http://127.0.0.1:6502/api/pages \
@@ -101,7 +103,7 @@ curl -X POST http://127.0.0.1:6502/api/media/upload \
 
 ```bash
 cargo test                                  # 83 测试必须全绿
-./target/debug/rust_cms config check        # 模板变量名写错会在这里报
+./target/debug/cratel config check        # 模板变量名写错会在这里报
 curl -s http://127.0.0.1:6502/site/about     # 页面 200 且内容正确
 ```
 
@@ -348,19 +350,19 @@ label = "按钮链接"
 
 ### 打包清单
 
-- `rust_cms` 二进制 + `cms.toml` + `content.toml` + `templates/` + `static/`
-- **排除**：`cms.db*`（数据单独迁移/备份）、`.env*`（密钥走环境变量）、`.rust_cms.pid`、`target/`、`node_modules/`
+- `cratel` 二进制 + `cms.toml` + `content.toml` + `templates/` + `static/`
+- **排除**：`cms.db*`（数据单独迁移/备份）、`.env*`（密钥走环境变量）、`.cratel.pid`、`target/`、`node_modules/`
 
 ### 构建命令
 
 ```bash
-cd <你的 rust_cms 项目路径>
+cd <你的 cratel 项目路径>
 cargo test && cargo build --release        # 前端有改动先 cd admin && npm run build
 ```
 
 ### 部署运行（默认本地电脑，不用买服务器）
 
-1. 建运行目录（程序 + 数据 + 备份分开；本地任意目录，远程服务器可用 `/opt/rust_cms/{uploads,backups}`），把产物与配置放好（**远程才上传**）。
+1. 建运行目录（程序 + 数据 + 备份分开；本地任意目录，远程服务器可用 `/opt/cratel/{uploads,backups}`），把产物与配置放好（**远程才上传**）。
 2. 设环境变量：`CMS_JWT_SECRET`、`CMS_ADMIN_PASSWORD`、`CMS_DB`、`CMS_SITE_URL`、`CMS_DB_READ_CONNS=2`。密钥走环境变量，不写进配置文件。
 3. **必须配开机自启**：Linux 用 `systemd enable`、macOS 用 launchd、Windows 用任务计划程序/启动项，确保机器重启后网站自动运行；**只有 nohup 不算配好**。本地部署要提醒用户"关机或休眠网站就打不开"。
 4. 反代：**默认由 AI 自动写一个最小 Pingora 代理并部署**（用户机器通常没有现成封装）。AI 写几十行 Rust 做"入口端口→上游固定转发"（参考 `wish-workflow` 仓库内 `references/pingora-proxy.md`：最小 `make_service!` 骨架 + 依赖说明），`cargo build --release` 出单二进制、配后台服务；**用户不用写任何代码**。配合 Cloudflare 隧道 = 免备案 + 自带 HTTPS + 高性能。**用户明确要求 nginx/Caddy 时以用户要求为先**（详见框架仓库 `docs/19`）。
