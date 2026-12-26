@@ -126,3 +126,7 @@ python3 -c "import urllib.request as u; r = u.urlopen("http://127.0.0", timeout=
 ### 默认首页（根路径 `/`）实质内容验收铁律
 - **严禁占位纯文本劫持首页**：带有前端页面的 Web 项目，验收时必须用 `python3` 请求根路径（如 `http://127.0.0`），**不仅要状态码为 `200`，还必须校验响应正文中包含 `<!DOCTYPE` 或 `<html` 标记**。
 - 若根路径 `/` 被后端占位字符串（如 `"API Gateway Running"`）占用，必须移除该占位路由，确保根路径直接渲染完整的 `index.html` 首页。
+
+### 交付前编译门禁与启动命令纯净度铁律
+- **交付前必须实跑编译通过**：任何修改后端代码的收尾，交付前必须实际运行编译/语法检查（如 `cargo check --message-format=short -q`）且退出码为 `0`；严禁未编译验证就直接宣称“已修复”。
+- **启动命令纯净度**：交付文档中给用户的启动命令必须是标准原生命令（如 `cargo run --release`、`python3 main.py`），**严禁混入 Agent 内部工具参数**（如 `--run-in-background` 等）。
