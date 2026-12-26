@@ -28,8 +28,8 @@
 
 ## 3. 阶段 B 与阶段 C 执行指引
 1. **拿到“确认开始”后**：
-   - 先调用 `view` 读取 `references/code-architecture.md` 和 `references/stage-b-dev.md`（若文件超过 180 行，分两段读取）。
+   - 先使用读文件工具读取 `references/code-architecture.md` 和 `references/stage-b-dev.md`（若文件超过 180 行，分两段读取）。
    - 严格按目录分层规范建项目，每完成一个独立模块立即做一次局部语法检查与 Git 快照提交。
    - 若修改满 4 个文件或上下文接近上限，在项目根目录生成 `HANDOFF.md`（≤ 500 字，写明已完成文件、当前进度、下一步单点任务）并提示用户可按 `Ctrl+N` 开新会话续接。
 2. **开发完成后**：
-   - 调用 `view` 读取 `references/stage-c-delivery.md`，逐项核对本地验收清单并交付用户试运行。
+   - 使用读文件工具读取 `references/stage-c-delivery.md`，逐项核对本地验收清单并交付用户试运行。
