@@ -131,3 +131,8 @@ AI 全权负责清理冲突标记并确保构建通过：
 - **推送门禁优先**：用户没明确说“可以上传 / 可以推送”之前不执行 push——这条优先于任何“自动备份”的便利考虑。
 - **与其他手册分工**：本手册管“代码时光机”；`security-coding.md` 管“密钥不进仓库”；`testing.md` 管“改完要验证”；`debugging-playbook.md` 管“回滚后回归”。
 - **验收门禁**：交付前过第六节 12 项自查；每次回滚或解决冲突后必须重新验证功能正常。
+## 新项目标准一键初始化模板（通用复制即用）
+初始化新项目时，必须一次性执行以下完整命令（裸仓库加 `--bare`，建目录加 `mkdir -p`；若环境未配置 `LOCAL_GIT_REPO_ROOT`，默认在工作区同级 `repo_storage/` 下建库）：
+```bash
+PROJECT="<项目名>" && WORK_ROOT="\({LOCAL_WORK_ROOT:-\)(pwd)}" && REPO_ROOT="\${LOCAL_GIT_REPO_ROOT:-(dirname "WORK_ROOT")/repo_storage}" && mkdir -p "\$REPO_ROOT" "\(WORK_ROOT/\)PROJECT" && git init --bare "\(REPO_ROOT/\){PROJECT}.git" && cd "\(WORK_ROOT/\)PROJECT" && git init -b main && git remote add origin "\(REPO_ROOT/\){PROJECT}.git" && echo "# \$PROJECT" > README.md && git add README.md && git commit -m "chore: init project" && git push -u origin main && git checkout -b feat/init
+```
