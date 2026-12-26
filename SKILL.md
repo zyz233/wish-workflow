@@ -19,4 +19,5 @@
 | **Git 存档与回滚** | `view` 读取 `references/git-playbook.md` | 裸仓库关联与增量快照规范 |
 | **排查报错** | `view` 读取 `references/debugging-playbook.md` | 症状排查与熔断 |
 | **明确要做游戏时** | `view` 读取 `references/game-development.md` | 非游戏项目严禁读取 |
-| **明确说要上线时** | `view` 读取 `references/deployment.md` | 不上线严禁读取，不提服务器与域名 |
+| **明确说要上线时** | 分段 `view` 读取 `references/deployment.md`（`1-160` 与 `161-280` 行） | 不上线严禁读取，不提服务器与域名 |
+| **选用 Cratel CMS 时** | 分段 `view` 读取 `references/references-cratel-cms.md`（每次 ≤ 180 行） | 仅选用该框架时按需读取 |
