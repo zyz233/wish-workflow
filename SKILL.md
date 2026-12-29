@@ -18,6 +18,8 @@ description: 全流程项目构建工作流（阶段A需求收敛与两道确认
 | :--- | :--- | :--- |
 | **新建项目 / 阶段 A 规划** | `VERSION` 和 `PROMPTS.md` | 必读，含首屏红线与交互确认门禁 |
 | **现有 / 开源项目二开体检** | `references/existing-project-audit.md` | **已有代码或克隆开源项目时必读，先部署试玩与盘点** |
+| **项目主管全局路线图规划** | `references/project-director.md` | 评估项目现状、排定先美化 vs 先补功能优先级时必读 |
+| **知识库标准卡片提纯** | `references/knowledge-card-spec.md` | 归档技术规范至 L1 向量知识库时必读 |
 | **阶段 B 总体与目录架构** | `references/stage-b-dev.md` + `references/code-architecture.md` | M1 启动前必读，规范分层目录与开发节拍 |
 | **后端接口与数据库建模（M1）** | `references/api-design.md` + `references/data-modeling.md` + `references/security-coding.md` | 编写后端 API、数据库表与安全校验前必读 |
 | **前端页面与视觉美化（M2）** | `references/design-system.md` + `references/visual-effects.md` + `references/responsive-a11y.md` | **写任何 HTML/CSS/前端组件前必读，杜绝简陋素颜样式** |
