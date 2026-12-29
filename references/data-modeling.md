@@ -150,3 +150,10 @@
 - **触发**：见 `PROMPTS.md` 手册路由；本手册同一会话只读一次，后续阶段复用，不要重复加载。
 - **四份手册分工**：本手册管“数据怎么存”，`api-design.md` 管“接口怎么传”，`security-coding.md` 管“安全怎么写”，`debugging-playbook.md` 管“出错怎么修”。
 - **验收门禁**：交付前过第六节 13 项自查；部署前按 `references/deployment.md` 阶段 E 备份数据库并验证备份可用。
+
+
+---
+
+## SQLite 本地高并发防锁死铁律
+- **强制开启 WAL 模式**：所有数据库连接初始化时必须执行 `PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;`，彻底杜绝多线程请求报 `database is locked`。
+- **扁平化表设计**：单应用控制在 1~3 张核心表以内，优先使用简洁直观的字段与 REST JSON 接口，避免复杂多层嵌套子查询。
