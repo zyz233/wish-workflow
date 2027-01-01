@@ -2,7 +2,7 @@
 
 > **本文件是 `wish-workflow` 的可选框架适配层。** 只有当 A.1.5 选型判断需要 `Cratel CMS`（网站渲染 / 带后台接口的通用数据服务）时才读；**单机无接口项目全程不碰它**。
 >
-> 框架本体是独立开源项目（`github.com/zyz233/cratel-cms`）。**代码细节以它仓库内的文档为准**：`QUICKSTART.md`（配置闭环）、`CODEBUDDY.md`（第 5 节有各场景配方）、`使用手册.md`（字段类型与错误表）、`docs/03~05`——那里的示例比本文件完整，本文件只保留接线、顺序和坑，不重复抄示例，**两边冲突时以仓库文档为准**。
+> 框架本体是独立开源项目（`https://github.com/zyz233/cratel-cms`）。**代码细节以它仓库内的文档为准**：`AGENTS.md`（仓库协作与接入总入口）、`QUICKSTART.md`（配置闭环）、`CODEBUDDY.md`（第 5 节有各场景配方）、`使用手册.md`（字段类型与错误表）、`docs/03~05`——那里的示例比本文件完整，本文件只保留接线、顺序和坑，不重复抄示例，**两边冲突时以仓库文档为准**。
 >
 > 它自带一份简版许愿流程（`docs/18-许愿模式.md`）：**走 wish-workflow 时完全不读它**，流程和门禁只有一套，见本文第十节。
 
@@ -18,6 +18,16 @@
 
 **和门禁的关系**：读本文件 ≠ 可以开工。克隆、生成配置、起服务都要等阶段 A 第 2 道确认之后；确认前只读文档、写方案。
 
+### 1.1多端共用数据源的标准化接入指南（小程序 / PC 管理端 + cratel-cms）
+
+当阶段 A 检测到「小程序端 + PC 管理端」或任何多终端需求时，后端优先采用无头 CMS 底座，标准接线顺序如下（交叉平台通用，本技能目录内**严禁写入任何本机绝对路径**）：
+
+1. **克隆并读仓库文档**：`git clone https://github.com/zyz233/cratel-cms` 到独立项目目录，先读 `AGENTS.md`（总入口与协作约定），再读 `QUICKSTART.md`（配置闭环）与 `使用手册.md`（字段类型与错误表）；细节以仓库文档为准。
+2. **优先通过 `content.toml` 定义集合与字段**：一次定义即自动获得 `/api/{collection}`（GET/POST/PUT/DELETE）与内置 Vue 3 Admin 后台，**直接复用内置后台，禁止重复造轮子写第二套管理界面**；客户端（小程序 / PC 前台 / 移动端）统一通过同一套 REST API 读写数据。集合权限 `[collections.access]` 必须显式声明，用户/鉴权集合设为 admin-only。
+3. **静态校验必过**：每次修改 `content.toml` / `cms.toml` 后运行 `cratel config check`（或 `./target/debug/cratel config check`），输出 `"ok": true` 才允许启动与联调。
+4. **启动与健康探活**：`./start.sh`（或 `cargo run`），默认端口 `6502`、`/healthz` 返回 `{"status":"ok"}`；引擎真机验收按该原生入口探活，不得覆盖其原生目录结构与 `cms.db`。
+5. **多端联动**：小程序端与 PC 端共用同一集合 slug 与 API 契约；新增字段只改 `content.toml` + `config check`，两端同步读取，无需分别改后端代码。
+
 ---
 
 ## 二、关键事实（v0.2.2，2026-12-05 实测）
@@ -32,6 +42,7 @@
 | 后台 | <http://127.0.0.1:6502/>（同端口）；双端口模式（`CMS_DUAL_PORT=1`）时后台走 `[server].admin_port`，默认 9501 |
 | 官网路由 | `GET /site/{slug}`、`/news`、`/news/{slug}`、`/sitemap.xml`、`/robots.txt` |
 | API | `/api/_schema`、`/api/auth/{login,me,logout,change-password}`、`/api/{collection}[/{id}]`、`/api/{collection}/upload`、`/api/globals/{slug}`、`/media/{doc_id}` |
+| 健康探活 | `GET /healthz` → `{"status":"ok"}`（默认端口 `6502`；引擎真机验收入口） |
 | CLI | `cratel serve`、`cratel config check`、`cratel migrate {status|up|rollback}` |
 | 工具链 | Rust 1.85+ / edition 2024；Node ≥ 26.13.1；TypeScript 固定 5.9.3（不要升 7） |
 | 版本核对 | `Cargo.toml` 的 `version` 与 git tag（当前 `v0.2.2`） |
@@ -43,7 +54,7 @@
 ## 三、导入步骤（拿到开工授权后）
 
 1. **选目录**：项目要独立成目录（如 `projects/{项目名}/`），**不要塞进 wish-workflow 仓库，也不要塞进框架仓库改**。已有本地副本就直接用，别重复克隆。
-2. **读文档，不全读，且以仓库文档为准**：`README.md`（能做什么）→ `QUICKSTART.md`（配置闭环、模板与样式示例）→ `CODEBUDDY.md`（第 5 节：加集合/字段/区块/Global/API/Admin 的配方，示例最全）→ 按任务查 `使用手册.md` 与 `docs/03~05`。一次只读需要的两三份。**要代码示例和配方就照仓库文档抄，本文件只是接线图**；`docs/18` 在走本流程时不读。
+2. **读文档，不全读，且以仓库文档为准**：`AGENTS.md`（接入总入口与协作约定）→ `README.md`（能做什么）→ `QUICKSTART.md`（配置闭环、模板与样式示例）→ `CODEBUDDY.md`（第 5 节：加集合/字段/区块/Global/API/Admin 的配方，示例最全）→ 按任务查 `使用手册.md` 与 `docs/03~05`。一次只读需要的两三份。**要代码示例和配方就照仓库文档抄，本文件只是接线图**；`docs/18` 在走本流程时不读。
 3. **起本地**：`./start.sh`。抓终端的实际端口、管理员邮箱、初始密码，**直接告诉用户**，不要让他自己翻终端。
 4. **别做的三件事**：不要随手 `cargo clean`（如果和别的工程共用 `target` 目录，会连带清掉别人的编译产物，先确认是独立目录）；不要用 `cmd &` 起服务（孤儿进程占着 DB，登录报 readonly）；不要在用户没确认时改 `cms.db`。
 5. **上线前必改**：`CMS_ADMIN_PASSWORD` 换成强密码、`CMS_JWT_SECRET` 换正式密钥（≥16 字符，release 构建缺了会拒绝启动），并备份 `cms.db`（连 `-wal`/`-shm`）与 `uploads/`。
@@ -453,5 +464,6 @@ label = "按钮链接"
 - **和框架自带 `docs/18` 的分工**：走本流程时 **`docs/18` 一个字都不读**——不看它的访谈顺序、不看它的确认步骤，流程只认 wish-workflow 的 A~F。cratel 的代码类文档（QUICKSTART / CODEBUDDY / 使用手册 / docs/03~05）照常读，那是代码参考，不是流程。
 - **文档优先级**：代码、配置、模板、示例 → 以 cratel 仓库文档为准（比本文件全）；流程、门禁、话术 → 以 wish-workflow 为准。两套不混用，用户只该看到一套流程。
 - **没装 wish-workflow 的项目**：那是 cratel 自己的事，用 `docs/18` 兜底，与本流程无关；这里不展开、也不替它设计流程。
-- **验收**：过 C 段自检时，网站类额外确认「页面 slug 与规划一致、每个自建区块有模板且渲染正确、默认区块没滥用、后台能改文字图片、上传能出图」。
+- **验收**：过 C 段自检时，网站类额外确认「页面 slug 与规划一致、每个自建区块有模板且渲染正确、默认区块没滥用、后台能改文字图片、上传能出图」；多端类额外确认「`content.toml` 定义的集合在 `/api/{collection}` 与内置 Vue 3 Admin 后台双端一致、小程序与 PC 端读取同一数据源、`cratel config check` 为 ok、`/healthz` 为 ok」。
+- **引擎真机探活**：基于 cratel-cms 的项目由引擎按原生入口 `./start.sh` 或 `cargo run` 启动、默认 `6502` 端口与 `/healthz` 探活，严禁覆盖框架原生结构。
 - **对用户的话术**：只讲「网站做好了，地址是…，后台账号是…，改文字点这里」，不讲 TOML、区块、slug、二进制。
